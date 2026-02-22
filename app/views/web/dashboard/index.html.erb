@@ -1,0 +1,60 @@
+<div class="dashboard">
+  <h1>Agent Fleet Dashboard</h1>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Total Agents</h3>
+      <div class="value"><%= @agents_count %></div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Active Agents</h3>
+      <div class="value"><%= @active_agents %></div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Healthy Agents</h3>
+      <div class="value"><%= @healthy_agents %></div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Total Fleets</h3>
+      <div class="value"><%= @fleets_count %></div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Total Runs</h3>
+      <div class="value"><%= @runs_count %></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Recent Runs</h2>
+    <% if @recent_runs.any? %>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Agent</th>
+            <th>Status</th>
+            <th>Task Type</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @recent_runs.each do |run| %>
+            <tr>
+              <td><%= run.id %></td>
+              <td><%= run.agent.name %></td>
+              <td><span class="badge badge-<%= run.status %>"><%= run.status.titleize %></span></td>
+              <td><%= run.task_type %></td>
+              <td><%= time_ago_in_words(run.created_at) %> ago</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p>No runs yet.</p>
+    <% end %>
+  </div>
+</div>

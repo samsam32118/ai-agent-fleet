@@ -1,0 +1,45 @@
+# Dependencies
+/vendor/bundle
+/node_modules
+
+# SQLite database files
+/storage/*.sqlite3
+/storage/*.sqlite3-*
+
+# Logs
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+!/tmp/pids/.keep
+!/tmp/storage/.keep
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Credentials
+/config/master.key
+/config/credentials.yml.enc
+/config/credentials/*.key
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test coverage
+/coverage/
+
+# Assets
+/app/assets/builds/*
+!/app/assets/builds/.keep
+
+# Yarn
+.yarn-integrity

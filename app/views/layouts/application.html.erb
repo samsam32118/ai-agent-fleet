@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Agent Fleet</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <%= link_to "Agent Fleet", root_path, class: "brand" %>
+    </div>
+    <div class="navbar-menu">
+      <% if user_signed_in? %>
+        <%= link_to "Dashboard", root_path %>
+        <%= link_to "Agents", web_agents_path %>
+        <%= link_to "Fleets", web_fleets_path %>
+        <%= link_to "Runs", web_runs_path %>
+        <%= link_to "Policies", web_policies_path %>
+        <%= button_to "Logout", destroy_user_session_path, method: :delete %>
+      <% else %>
+        <%= link_to "Login", new_user_session_path %>
+      <% end %>
+    </div>
+  </nav>
+
+  <div class="container">
+    <% if notice.present? %>
+      <div class="alert alert-success"><%= notice %></div>
+    <% end %>
+    <% if alert.present? %>
+      <div class="alert alert-danger"><%= alert %></div>
+    <% end %>
+
+    <%= yield %>
+  </div>
+</body>
+</html>
