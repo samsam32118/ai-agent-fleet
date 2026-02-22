@@ -10,7 +10,6 @@ class CreateRunLogs < ActiveRecord::Migration[7.1]
       t.timestamps
     end
 
-    add_index :run_logs, :run_id
     add_index :run_logs, :level
     add_index :run_logs, :timestamp
   end

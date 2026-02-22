@@ -12,7 +12,6 @@ class CreatePolicies < ActiveRecord::Migration[7.1]
       t.timestamps
     end
 
-    add_index :policies, :organization_id
     add_index :policies, :policy_type
     add_index :policies, :enforcement_level
     add_index :policies, :status

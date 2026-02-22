@@ -34,12 +34,6 @@ Devise.setup do |config|
   # Session expiration
   config.expire_all_remember_me_on_sign_out = true
 
-  # Encryption salt
-  config.encryptor = :bcrypt
-
-  # Scoping
+  # Sign out via
   config.sign_out_via = :delete
-
-  # Resend confirmation
-  config.resend_unlock_keys = [:email]
 end

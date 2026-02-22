@@ -13,9 +13,6 @@ class CreatePolicyViolations < ActiveRecord::Migration[7.1]
       t.timestamps
     end
 
-    add_index :policy_violations, :policy_id
-    add_index :policy_violations, :agent_id
-    add_index :policy_violations, :run_id
     add_index :policy_violations, :severity
     add_index :policy_violations, :resolved
   end

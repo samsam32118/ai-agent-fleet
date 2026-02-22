@@ -15,7 +15,6 @@ class CreateAgents < ActiveRecord::Migration[7.1]
       t.timestamps
     end
 
-    add_index :agents, :organization_id
     add_index :agents, :status
     add_index :agents, :health_status
     add_index :agents, :agent_type

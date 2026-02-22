@@ -18,8 +18,6 @@ class CreateRuns < ActiveRecord::Migration[7.1]
       t.timestamps
     end
 
-    add_index :runs, :agent_id
-    add_index :runs, :initiated_by_id
     add_index :runs, :status
     add_index :runs, :task_type
     add_index :runs, :created_at

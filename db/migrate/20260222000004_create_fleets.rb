@@ -11,7 +11,6 @@ class CreateFleets < ActiveRecord::Migration[7.1]
       t.timestamps
     end
 
-    add_index :fleets, :organization_id
     add_index :fleets, :status
     add_index :fleets, :fleet_type
   end
